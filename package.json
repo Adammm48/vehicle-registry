@@ -1,0 +1,16 @@
+{
+  "name": "vehicle-registry",
+  "version": "1.0.0",
+  "description": "Full-stack vehicle and person registry — Supabase + vanilla JS frontend",
+  "scripts": {
+    "start": "npx serve .",
+    "test": "npx playwright test",
+    "test:ui": "npx playwright test --ui"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.42.0",
+    "serve": "^14.2.1"
+  },
+  "keywords": ["supabase", "javascript", "sql", "playwright"],
+  "license": "MIT"
+}

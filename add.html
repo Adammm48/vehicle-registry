@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Vehicle — Vehicle Registry</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">Vehicle Registry</a>
+    <ul class="nav-links">
+      <li><a href="index.html">People</a></li>
+      <li><a href="vehicle.html">Vehicles</a></li>
+      <li><a href="add.html" aria-current="page">Add Vehicle</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <h1>Add Vehicle</h1>
+
+  <div id="form-status" class="status-msg" role="status" aria-live="polite"></div>
+
+  <form id="add-vehicle-form" novalidate>
+
+    <!-- Vehicle details -->
+    <div class="card">
+      <h2>Vehicle Details</h2>
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="reg" class="required">Registration Number</label>
+          <input
+            type="text"
+            id="reg"
+            name="reg"
+            placeholder="REG-00200"
+            required
+            aria-required="true"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="licence" class="required">Licence Plate</label>
+          <input
+            type="text"
+            id="licence"
+            name="licence"
+            placeholder="AB12 CDE"
+            required
+            aria-required="true"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="make" class="required">Make</label>
+          <input
+            type="text"
+            id="make"
+            name="make"
+            placeholder="Toyota"
+            required
+            aria-required="true"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="model" class="required">Model</label>
+          <input
+            type="text"
+            id="model"
+            name="model"
+            placeholder="Corolla"
+            required
+            aria-required="true"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="year" class="required">Year</label>
+          <input
+            type="number"
+            id="year"
+            name="year"
+            min="1886"
+            max="2100"
+            placeholder="2022"
+            required
+            aria-required="true"
+          />
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Owner selection -->
+    <div class="card">
+      <h2>Owner</h2>
+
+      <fieldset style="border:none;padding:0;margin-bottom:1rem">
+        <legend style="font-size:.85rem;font-weight:600;margin-bottom:.6rem">Owner type</legend>
+        <div class="radio-group">
+          <label>
+            <input type="radio" name="owner-type" value="none" checked />
+            No owner
+          </label>
+          <label>
+            <input type="radio" name="owner-type" value="existing" />
+            Existing person
+          </label>
+          <label>
+            <input type="radio" name="owner-type" value="new" />
+            New person
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Existing person search -->
+      <section id="owner-search-section" class="hidden" aria-label="Find existing owner">
+        <div class="search-row">
+          <input
+            type="text"
+            id="owner-search-input"
+            placeholder="Type name to find person…"
+            aria-label="Search for existing owner by name"
+            autocomplete="off"
+          />
+          <button type="button" class="btn btn-secondary" id="owner-search-btn">Find</button>
+        </div>
+        <ul
+          id="owner-results-list"
+          role="listbox"
+          aria-label="Owner search results"
+          aria-live="polite"
+        ></ul>
+        <input type="hidden" id="selected-owner-id" name="selected-owner-id" />
+        <p id="selected-owner-display" style="margin-top:.5rem;font-size:.85rem;color:var(--clr-success)"></p>
+      </section>
+
+      <!-- New person fields -->
+      <section id="new-person-section" class="hidden" aria-label="New person details">
+        <div class="form-grid" style="margin-top:.5rem">
+          <div class="form-group">
+            <label for="new-name" class="required">Full Name</label>
+            <input
+              type="text"
+              id="new-name"
+              name="new-name"
+              placeholder="Jane Smith"
+              aria-required="true"
+            />
+          </div>
+          <div class="form-group">
+            <label for="new-dob">Date of Birth</label>
+            <input
+              type="date"
+              id="new-dob"
+              name="new-dob"
+            />
+          </div>
+          <div class="form-group full">
+            <label for="new-address">Address</label>
+            <input
+              type="text"
+              id="new-address"
+              name="new-address"
+              placeholder="12 Main Street, Nottingham, NG1 1AA"
+            />
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <button type="submit" class="btn" id="submit-btn">
+      Add Vehicle
+    </button>
+
+  </form>
+</main>
+
+<footer>
+  COMP1004 Databases &amp; Interfaces — University of Nottingham, Spring 2026
+</footer>
+
+<script src="script.js"></script>
+<script>
+  initAddVehicle();
+</script>
+</body>
+</html>

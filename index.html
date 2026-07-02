@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Person Search — Vehicle Registry</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">Vehicle Registry</a>
+    <ul class="nav-links">
+      <li><a href="index.html" aria-current="page">People</a></li>
+      <li><a href="vehicle.html">Vehicles</a></li>
+      <li><a href="add.html">Add Vehicle</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <h1>Person Search</h1>
+
+  <div class="card">
+    <div role="search">
+      <label for="person-input" class="sr-only">Search by name</label>
+      <div class="search-row">
+        <input
+          type="text"
+          id="person-input"
+          placeholder="Search by name (partial match)…"
+          aria-label="Search by person name"
+          autocomplete="off"
+        />
+        <button class="btn" id="person-search-btn" type="button">Search</button>
+      </div>
+    </div>
+
+    <div id="person-status" class="status-msg" role="status" aria-live="polite"></div>
+
+    <div class="table-wrap" id="person-results-container" aria-live="polite">
+      <table id="person-table" aria-label="Person search results">
+        <thead>
+          <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Name</th>
+            <th scope="col">Date of Birth</th>
+            <th scope="col">Address</th>
+            <th scope="col">Vehicles</th>
+          </tr>
+        </thead>
+        <tbody id="person-tbody">
+          <!-- results injected here -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<footer>
+  COMP1004 Databases &amp; Interfaces — University of Nottingham, Spring 2026
+</footer>
+
+<script src="script.js"></script>
+<script>
+  initPersonSearch();
+</script>
+</body>
+</html>

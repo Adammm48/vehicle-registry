@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vehicle Lookup — Vehicle Registry</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">Vehicle Registry</a>
+    <ul class="nav-links">
+      <li><a href="index.html">People</a></li>
+      <li><a href="vehicle.html" aria-current="page">Vehicles</a></li>
+      <li><a href="add.html">Add Vehicle</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <h1>Vehicle Lookup</h1>
+
+  <div class="card">
+    <h2>Search by Licence Plate</h2>
+    <div role="search">
+      <div class="search-row">
+        <input
+          type="text"
+          id="licence-input"
+          placeholder="e.g. AB12 CDE"
+          aria-label="Search by licence plate"
+          autocomplete="off"
+        />
+        <button class="btn" id="licence-search-btn" type="button">Search</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Search by Registration Number</h2>
+    <div role="search">
+      <div class="search-row">
+        <input
+          type="text"
+          id="reg-input"
+          placeholder="e.g. REG-00142"
+          aria-label="Search by registration number"
+          autocomplete="off"
+        />
+        <button class="btn" id="reg-search-btn" type="button">Search</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="vehicle-status" class="status-msg" role="status" aria-live="polite"></div>
+
+  <div class="card hidden" id="vehicle-results-card">
+    <h2>Results</h2>
+    <div class="table-wrap">
+      <table id="vehicle-table" aria-label="Vehicle search results">
+        <thead>
+          <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Registration</th>
+            <th scope="col">Licence Plate</th>
+            <th scope="col">Make</th>
+            <th scope="col">Model</th>
+            <th scope="col">Year</th>
+            <th scope="col">Owner</th>
+          </tr>
+        </thead>
+        <tbody id="vehicle-tbody">
+          <!-- results injected here -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<footer>
+  COMP1004 Databases &amp; Interfaces — University of Nottingham, Spring 2026
+</footer>
+
+<script src="script.js"></script>
+<script>
+  initVehicleSearch();
+</script>
+</body>
+</html>
